@@ -5,7 +5,10 @@
 // festival back to Emberbrook Village. No assets, no network — all painted.
 'use strict';
 const canvas = document.getElementById('game');
+// Accessibility: expose the canvas to assistive tech with a descriptive label.
+if (canvas) { canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Emberfall Vale open-world game canvas'); }
 const ctx = canvas.getContext('2d');
+// Fixed logical viewport (1280x800); rendering scales to the window, gameplay coords stay stable.
 const VW = 1280, VH = 800;
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot');
